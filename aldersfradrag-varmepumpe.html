@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aldersfradrag for varmepumper</title>
+<style>
+  /* ------------------------------------------------------------------
+     Builders-tokens (samme verdier som @gjensidige/builders-tokens).
+     Lastes tokens.css og builders-fonts på siden, brukes de direkte.
+     ------------------------------------------------------------------ */
+  :root {
+    --builders-color-white: #FFFFFF;
+    --builders-color-blue-100: #EBF0FA;
+    --builders-color-blue-200: #D6DDEE;
+    --builders-color-blue-300: #BAC3D9;
+    --builders-color-blue-400: #909ABD;
+    --builders-color-blue-500: #61698F;
+    --builders-color-blue-600: #262C52;
+    --builders-color-blue-700: #090C33;
+    --builders-color-purple-700: #6325E7;
+    --builders-color-yellow-200: #F4FFAF;
+    --builders-color-yellow-300: #EEFF76;
+
+    --builders-unit-10: 0.5rem;
+    --builders-unit-20: 1rem;
+    --builders-unit-30: 1.5rem;
+    --builders-unit-40: 2rem;
+    --builders-unit-50: 2.5rem;
+    --builders-unit-100: 5rem;
+
+    --vp-font-display: GjensidigeDisplay, GjensidigeSans, Helvetica, Arial, sans-serif;
+    --vp-font-sans: GjensidigeSans, Helvetica, Arial, sans-serif;
+    --vp-title-3: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+    --vp-title-4: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+    --vp-text-large: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    --vp-text-body: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    --vp-text-small: clamp(0.875rem, 0.83rem + 0.2vw, 1rem);
+    --vp-radius-sm: 4px;
+    --vp-snappy: 150ms cubic-bezier(0, 0.45, 0.2, 0.99);
+    --vp-soft: 500ms cubic-bezier(0.45, 0, 0.45, 1);
+    --vp-yaxis: 3rem;
+    --vp-thumb: 28px;
+
+    /* Lys modus */
+    --vp-page: var(--builders-color-white);
+    --vp-text: var(--builders-color-blue-700);
+    --vp-text-muted: var(--builders-color-blue-500);
+    --vp-rule: var(--builders-color-blue-300);
+    --vp-soft-fill: var(--builders-color-blue-100);
+    --vp-soft-border: transparent;
+    --vp-row-current: var(--builders-color-blue-200);
+    --vp-focus: var(--builders-color-purple-700);
+
+    --vp-panel: var(--vp-page);
+    --vp-panel-text: var(--vp-text);
+    --vp-panel-muted: var(--vp-text-muted);
+    --vp-grid: var(--builders-color-blue-200);
+    --vp-axis: var(--builders-color-blue-400);
+    --vp-track: var(--builders-color-blue-200);
+    --vp-bar: var(--builders-color-blue-300);
+    --vp-cut: var(--builders-color-blue-400);
+    --vp-active: var(--builders-color-blue-700);
+    --vp-active-label: var(--builders-color-white);
+    --vp-active-text: var(--builders-color-blue-700);
+    --vp-thumb-fill: var(--builders-color-yellow-300);
+    --vp-input-border: var(--builders-color-blue-500);
+    --vp-panel-focus: var(--vp-focus);
+    --vp-warranty: var(--builders-color-blue-100);
+    --vp-warranty-border: var(--builders-color-blue-300);
+    --vp-warranty-alpha: 75%;
+
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --vp-page: var(--builders-color-blue-700);
+      --vp-text: var(--builders-color-white);
+      --vp-text-muted: var(--builders-color-blue-300);
+      --vp-rule: var(--builders-color-blue-500);
+      --vp-soft-fill: transparent;
+      --vp-soft-border: var(--builders-color-blue-500);
+      --vp-row-current: var(--builders-color-blue-600);
+      --vp-focus: var(--builders-color-yellow-300);
+      --vp-grid: var(--builders-color-blue-600);
+      --vp-axis: var(--builders-color-blue-400);
+      --vp-track: var(--builders-color-blue-500);
+      --vp-bar: var(--builders-color-blue-200);
+      --vp-cut: var(--builders-color-blue-500);
+      --vp-active: var(--builders-color-yellow-300);
+      --vp-active-label: var(--builders-color-blue-700);
+      --vp-active-text: var(--builders-color-yellow-200);
+      --vp-input-border: var(--builders-color-white);
+      --vp-warranty: var(--builders-color-blue-600);
+      --vp-warranty-border: var(--builders-color-blue-500);
+      --vp-warranty-alpha: 82%;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --vp-page: var(--builders-color-blue-700);
+    --vp-text: var(--builders-color-white);
+    --vp-text-muted: var(--builders-color-blue-300);
+    --vp-rule: var(--builders-color-blue-500);
+    --vp-soft-fill: transparent;
+    --vp-soft-border: var(--builders-color-blue-500);
+    --vp-row-current: var(--builders-color-blue-600);
+    --vp-focus: var(--builders-color-yellow-300);
+    --vp-grid: var(--builders-color-blue-600);
+    --vp-axis: var(--builders-color-blue-400);
+    --vp-track: var(--builders-color-blue-500);
+    --vp-bar: var(--builders-color-blue-200);
+    --vp-cut: var(--builders-color-blue-500);
+    --vp-active: var(--builders-color-yellow-300);
+    --vp-active-label: var(--builders-color-blue-700);
+    --vp-active-text: var(--builders-color-yellow-200);
+    --vp-input-border: var(--builders-color-white);
+    --vp-warranty: var(--builders-color-blue-600);
+    --vp-warranty-border: var(--builders-color-blue-500);
+    --vp-warranty-alpha: 82%;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); background: var(--vp-page); }
+  body {
+    margin: 0;
+    background: var(--vp-page);
+    color: var(--vp-text);
+    font-family: var(--vp-font-sans);
+    font-size: var(--vp-text-body);
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  .page {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: var(--builders-unit-50) var(--builders-unit-20) var(--builders-unit-100);
+  }
+  @media (min-width: 48rem) {
+    .page { padding-inline: var(--builders-unit-50); }
+  }
+
+  h1 {
+    font-family: var(--vp-font-display);
+    font-weight: 400;
+    font-size: var(--vp-title-3);
+    line-height: 1.2;
+    margin: 0 0 var(--builders-unit-20);
+  }
+  .intro {
+    font-size: var(--vp-text-large);
+    line-height: 1.5;
+    max-width: 34em;
+    margin: 0 0 var(--builders-unit-50);
+  }
+
+  /* ---------- Panel ---------- */
+  .panel { color: var(--vp-panel-text); }
+
+  .result {
+    display: grid;
+    gap: var(--builders-unit-40);
+    margin-bottom: var(--builders-unit-50);
+  }
+  @media (min-width: 60rem) {
+    .result { grid-template-columns: 1fr 1fr; gap: var(--builders-unit-50); align-items: start; }
+  }
+  .result-text { max-width: 38em; }
+
+  .calc { margin: 0; font-variant-numeric: tabular-nums; }
+  .calc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--builders-unit-20);
+    padding: var(--builders-unit-10) 0;
+    border-bottom: 1px solid var(--vp-grid);
+  }
+  .calc-row:nth-last-child(2) { border-bottom: 0; }
+  .calc-row.is-hidden { visibility: hidden; }
+  .calc dt { color: var(--vp-panel-muted); }
+  .calc dt label { color: inherit; }
+  .calc dd { margin: 0; text-align: right; white-space: nowrap; }
+  .calc-total {
+    margin-top: -1px;
+    border-bottom: 0;
+    border-top: 2px solid var(--vp-panel-text);
+    padding-top: var(--builders-unit-20);
+  }
+  .calc-total dt, .calc-total dd { color: var(--vp-panel-text); font-weight: 500; }
+  .result h2 {
+    font-family: var(--vp-font-display);
+    font-weight: 400;
+    font-size: var(--vp-title-4);
+    line-height: 1.2;
+    margin: 0 0 var(--builders-unit-20);
+  }
+  .result p { margin: 0 0 var(--builders-unit-10); }
+  .result p:last-child { margin-bottom: 0; }
+
+  .price-field { white-space: nowrap; }
+  .price-field input {
+    font: inherit;
+    width: calc(8ch + var(--builders-unit-20));
+    padding: 0 var(--builders-unit-10);
+    margin-inline: 2px;
+    color: var(--builders-color-blue-700);
+    background: var(--builders-color-white);
+    border: 2px solid var(--vp-input-border);
+    border-radius: var(--vp-radius-sm);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .price-field input:focus-visible {
+    outline: 2px solid var(--vp-panel-focus);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Diagram ---------- */
+  .chart {
+    margin: 0;
+    display: grid;
+    grid-template-columns: var(--vp-yaxis) minmax(0, 1fr);
+  }
+  .chart > * { grid-column: 2; }
+
+  .phases {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    align-items: end;
+    margin-bottom: var(--builders-unit-20);
+    font-size: var(--vp-text-small);
+    line-height: 1.3;
+  }
+  .phase {
+    position: relative;
+    margin-inline: 3px;
+    padding: 0 0 var(--builders-unit-10);
+    color: var(--vp-panel-muted);
+    border-bottom: 1px solid currentColor;
+    transition: color var(--vp-snappy);
+  }
+  .phase::before, .phase::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    width: 1px;
+    height: 6px;
+    background: currentColor;
+  }
+  .phase::before { left: 0; }
+  .phase::after { right: 0; }
+  .phase:nth-child(1) { grid-column: 1 / 6; }
+  .phase:nth-child(2) { grid-column: 6 / 13; }
+  .phase:nth-child(3) { grid-column: 13 / 16; }
+  .phase.is-active { color: var(--vp-active-text); font-weight: 500; }
+
+  .yaxis {
+    grid-column: 1;
+    grid-row: 2;
+    position: relative;
+    font-size: var(--vp-text-small);
+    color: var(--vp-panel-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .yaxis span {
+    position: absolute;
+    right: var(--builders-unit-10);
+    transform: translateY(50%);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .plot {
+    grid-row: 2;
+    position: relative;
+    height: clamp(9.1rem, 26.6vw, 14rem);
+  }
+  .gridline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--vp-grid);
+  }
+  .bars {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+  }
+  .bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 14%;
+    cursor: pointer;
+  }
+  .cut {
+    flex: 0 0 calc(var(--d) * 1%);
+    background: repeating-linear-gradient(135deg, var(--vp-cut) 0 1px, transparent 1px 6px);
+    box-shadow: inset 0 0 0 1px var(--vp-cut);
+  }
+  .pay {
+    position: relative;
+    flex: 0 0 calc(var(--e) * 1%);
+    background: var(--vp-bar);
+    transform-origin: bottom;
+    transition: background-color var(--vp-snappy);
+  }
+  .bar.is-current { --vp-cut: var(--vp-active); }
+  .bar.is-current .pay { background: var(--vp-active); }
+  .bar.is-current .val { color: var(--vp-active-label); }
+  .bar.is-warranty .val { display: none; }
+  .warranty {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(5 / 15 * 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--builders-unit-10);
+    background: color-mix(in srgb, var(--vp-warranty) var(--vp-warranty-alpha), transparent);
+    box-shadow: inset 0 0 0 1px var(--vp-warranty-border);
+    color: var(--vp-panel-text);
+    font-size: var(--vp-text-small);
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    pointer-events: none;
+    transition: background-color var(--vp-snappy), color var(--vp-snappy);
+  }
+  .warranty span { max-width: 12em; }
+  .warranty.is-active {
+    background: color-mix(in srgb, var(--vp-active) 88%, transparent);
+    color: var(--vp-active-label);
+    box-shadow: none;
+  }
+  .val {
+    display: none;
+    position: absolute;
+    top: var(--builders-unit-10);
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: var(--vp-text-small);
+    line-height: 1;
+    color: var(--builders-color-blue-700);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (min-width: 45rem) {
+    .val { display: block; }
+  }
+
+  .ticks {
+    grid-row: 3;
+    position: relative;
+    height: 2rem;
+    border-top: 1px solid var(--vp-axis);
+    font-size: var(--vp-text-small);
+    color: var(--vp-panel-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .tick {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    padding-top: var(--builders-unit-10);
+    line-height: 1.2;
+  }
+  .tick::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 1px;
+    height: 6px;
+    background: var(--vp-axis);
+  }
+  @media (max-width: 35rem) {
+    .tick.minor span { visibility: hidden; }
+  }
+
+  .scrub {
+    grid-row: 4;
+    position: relative;
+    height: 2.75rem;
+    margin-top: var(--builders-unit-10);
+  }
+  .track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4px;
+    margin-top: -2px;
+    background: var(--vp-track);
+  }
+  .fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: calc(var(--p, 0) * 100%);
+    background: var(--vp-active);
+  }
+  .scrub input {
+    position: absolute;
+    top: 0;
+    left: calc(var(--vp-thumb) / -2);
+    width: calc(100% + var(--vp-thumb));
+    height: 100%;
+    margin: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  .scrub input:focus { outline: none; }
+  .scrub input::-webkit-slider-runnable-track { height: 4px; background: transparent; }
+  .scrub input::-moz-range-track { height: 4px; background: transparent; }
+  .scrub input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: var(--vp-thumb);
+    height: var(--vp-thumb);
+    margin-top: calc((4px - var(--vp-thumb)) / 2);
+    border-radius: 50%;
+    background: var(--vp-thumb-fill);
+    border: 2px solid var(--builders-color-blue-700);
+  }
+  .scrub input::-moz-range-thumb {
+    width: calc(var(--vp-thumb) - 4px);
+    height: calc(var(--vp-thumb) - 4px);
+    border-radius: 50%;
+    background: var(--vp-thumb-fill);
+    border: 2px solid var(--builders-color-blue-700);
+  }
+  .scrub input:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 2px var(--vp-panel), 0 0 0 4px var(--vp-panel-focus);
+  }
+  .scrub input:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 2px var(--vp-panel), 0 0 0 4px var(--vp-panel-focus);
+  }
+
+  .scrub-caption {
+    grid-row: 5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--builders-unit-10);
+    font-size: var(--vp-text-small);
+    color: var(--vp-panel-muted);
+  }
+  .scrub-caption #age-readout { color: var(--vp-panel-text); font-weight: 500; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--builders-unit-10) var(--builders-unit-30);
+    margin: var(--builders-unit-40) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--vp-text-small);
+  }
+  .legend li { display: flex; align-items: center; gap: var(--builders-unit-10); }
+  .swatch { width: 1rem; height: 1rem; flex: none; }
+  .swatch.pay-sw { background: var(--vp-bar); }
+  .swatch.cut-sw {
+    background: repeating-linear-gradient(135deg, var(--vp-cut) 0 1px, transparent 1px 5px);
+    box-shadow: inset 0 0 0 1px var(--vp-cut);
+  }
+  .swatch.active-sw { background: var(--vp-active); }
+  .swatch.warranty-sw {
+    background: var(--vp-warranty);
+    box-shadow: inset 0 0 0 1px var(--vp-warranty-border);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pay { animation: vp-grow var(--vp-soft) both; animation-delay: calc(var(--i) * 25ms); }
+    .cut { animation: vp-fade var(--vp-soft) both; animation-delay: calc(var(--i) * 25ms); }
+    .warranty { animation: vp-fade var(--vp-soft) both; }
+  }
+  @keyframes vp-grow { from { transform: scaleY(0); } }
+  @keyframes vp-fade { from { opacity: 0; } }
+
+  /* ---------- Tabell (Expandable) ---------- */
+  .expandable {
+    margin-top: var(--builders-unit-40);
+    background: var(--vp-soft-fill);
+    border: 1px solid var(--vp-soft-border);
+    border-radius: var(--vp-radius-sm);
+  }
+  .expandable summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--builders-unit-20);
+    min-height: 3.5rem;
+    padding: var(--builders-unit-10) var(--builders-unit-30);
+    font-weight: 500;
+    border-radius: var(--vp-radius-sm);
+  }
+  .expandable summary::-webkit-details-marker { display: none; }
+  .expandable summary:focus-visible { outline: 2px solid var(--vp-focus); outline-offset: 2px; }
+  .icon { position: relative; width: 1rem; height: 1rem; flex: none; }
+  .icon::before, .icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: currentColor;
+    transition: transform var(--vp-snappy);
+  }
+  .icon::after { transform: rotate(90deg); }
+  .expandable[open] .icon::after { transform: rotate(0deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .icon::before, .icon::after, .pay, .phase { transition: none; }
+  }
+
+  .table-scroll { overflow-x: auto; padding: 0 var(--builders-unit-30) var(--builders-unit-30); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--vp-text-small); }
+  .table-caption {
+    margin: 0;
+    padding: 0 var(--builders-unit-30) var(--builders-unit-10);
+    font-size: var(--vp-text-small);
+    color: var(--vp-text-muted);
+  }
+  th, td {
+    text-align: left;
+    padding: var(--builders-unit-10) var(--builders-unit-20);
+    border-bottom: 1px solid var(--vp-rule);
+    white-space: nowrap;
+  }
+  th { font-weight: 500; }
+  td[colspan] { white-space: normal; }
+  [data-numeric] { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.is-current td { background: var(--vp-row-current); }
+
+  .note {
+    margin: var(--builders-unit-30) 0 0;
+    max-width: 40em;
+    font-size: var(--vp-text-small);
+    color: var(--vp-text-muted);
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="panel" aria-labelledby="result-title">
+    <div class="result">
+      <div class="result-text">
+        <h2 id="result-title">Mulig utbetaling fra forsikringen</h2>
+      </div>
+      <dl class="calc">
+        <div class="calc-row">
+          <dt><label for="price">Pris for ny, tilsvarende varmepumpe</label></dt>
+          <dd><span class="price-field"><input id="price" type="text" inputmode="numeric" autocomplete="off" value="30&nbsp;000">&nbsp;kr</span></dd>
+        </div>
+        <div class="calc-row" id="row-excess">
+          <dt>Egenandel</dt>
+          <dd id="calc-excess">−&nbsp;8&nbsp;000&nbsp;kr</dd>
+        </div>
+        <div class="calc-row" id="row-age">
+          <dt id="calc-age-label">Aldersfradrag, 20&nbsp;% av 22&nbsp;000&nbsp;kr</dt>
+          <dd id="calc-age">−&nbsp;4&nbsp;400&nbsp;kr</dd>
+        </div>
+        <div class="calc-row calc-total">
+          <dt>Utbetaling fra forsikringen</dt>
+          <dd id="calc-total">17&nbsp;600&nbsp;kr</dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure class="chart">
+      <figcaption class="sr-only">Søylediagram som viser hvor stor andel av verdien som erstattes etter varmepumpens alder. De første 5&nbsp;årene dekkes feil normalt av garantien. Fra år 6 erstatter forsikringen 90&nbsp;%, og andelen synker med 10&nbsp;prosentpoeng for hvert påbegynte år, ned til 20&nbsp;% når varmepumpen er over 12&nbsp;år. Prosentene gjelder beløpet etter at egenandelen er trukket fra.</figcaption>
+
+      <div class="phases" aria-hidden="true">
+        <div class="phase">Garantitid 5&nbsp;år</div>
+        <div class="phase">+10&nbsp;% per påbegynte år</div>
+        <div class="phase">Maks 80&nbsp;%</div>
+      </div>
+
+      <div class="yaxis" id="yaxis" aria-hidden="true"></div>
+      <div class="plot" aria-hidden="true">
+        <div id="gridlines"></div>
+        <div class="bars" id="bars"></div>
+        <div class="warranty" id="warranty"><span>Feil dekkes normalt av garantien i denne perioden</span></div>
+      </div>
+
+      <div class="ticks" id="ticks" aria-hidden="true"></div>
+
+      <div class="scrub" id="scrub">
+        <div class="track"><div class="fill"></div></div>
+        <input id="age" type="range" min="0" max="180" step="1" value="75">
+      </div>
+      <div class="scrub-caption">
+        <label for="age">Varmepumpens alder:</label>
+        <span id="age-readout" aria-hidden="true">6&nbsp;år og 3&nbsp;måneder</span>
+      </div>
+    </figure>
+
+    <ul class="legend" aria-hidden="true">
+      <li><span class="swatch warranty-sw"></span>Dekkes av garantien</li>
+      <li><span class="swatch pay-sw"></span>Erstatning fra forsikringen</li>
+      <li><span class="swatch cut-sw"></span>Aldersfradrag</li>
+      <li><span class="swatch active-sw"></span>Valgt alder</li>
+    </ul>
+  </section>
+
+  <p class="note">Dette er en forenklet illustrasjon av den vanlige regelen for aldersfradrag. Hva du får utbetalt, avhenger også av vilkårene i forsikringen din.</p>
+</main>
+
+<script>
+(function () {
+  var MAX_MONTHS = 180;
+  var YEARS = 15;
+  var NB = '\u00A0';
+
+  var range = document.getElementById('age');
+  var scrub = document.getElementById('scrub');
+  var barsEl = document.getElementById('bars');
+  var ticksEl = document.getElementById('ticks');
+  var yaxisEl = document.getElementById('yaxis');
+  var gridEl = document.getElementById('gridlines');
+  var phases = document.querySelectorAll('.phase');
+  var ageReadout = document.getElementById('age-readout');
+  var calcEl = document.querySelector('.calc');
+  var lockedHeight = 0;
+  var price = document.getElementById('price');
+  var calcAgeLabel = document.getElementById('calc-age-label');
+  var calcAge = document.getElementById('calc-age');
+  var calcTotal = document.getElementById('calc-total');
+  var rowExcess = document.getElementById('row-excess');
+  var rowAge = document.getElementById('row-age');
+  var warrantyEl = document.getElementById('warranty');
+
+  // Egenandel, trekkes fra før aldersfradraget
+  var EXCESS = 8000;
+
+  // 0 % de første 5 årene, deretter 10 % per påbegynte år, maks 80 %.
+  function deductionFor(months) {
+    if (months <= 60) return 0;
+    return Math.min(80, 10 * Math.ceil((months - 60) / 12));
+  }
+  function yearFor(months) { return Math.max(1, Math.ceil(months / 12)); }
+  function pct(n) { return n + NB + '%'; }
+  function kr(n) { return Math.round(n).toLocaleString('nb-NO') + NB + 'kr'; }
+  function minus(n) { return '\u2212' + NB + kr(n); }
+  document.getElementById('calc-excess').textContent = minus(EXCESS);
+
+  function ageText(m) {
+    var y = Math.floor(m / 12), mo = m % 12;
+    var yt = y ? y + NB + 'år' : '';
+    var mt = mo ? mo + NB + (mo === 1 ? 'måned' : 'måneder') : '';
+    if (y && mo) return yt + ' og ' + mt;
+    return yt || mt;
+  }
+
+  // Søyler: én per påbegynte år
+  for (var n = 1; n <= YEARS; n++) {
+    var d = deductionFor(n * 12);
+    var e = 100 - d;
+    var col = document.createElement('div');
+    col.className = n <= 5 ? 'bar is-warranty' : 'bar';
+    col.dataset.year = n;
+    col.style.setProperty('--d', d);
+    col.style.setProperty('--e', e);
+    col.style.setProperty('--i', n - 1);
+    col.innerHTML = '<div class="cut"></div><div class="pay"><span class="val">' + e + '</span></div>';
+    col.addEventListener('click', (function (year) {
+      return function () { range.value = (year - 1) * 12 + 6; update(); };
+    })(n));
+    barsEl.appendChild(col);
+  }
+
+  // Aksemerker 0–15 år
+  for (var k = 0; k <= YEARS; k++) {
+    var t = document.createElement('div');
+    t.className = 'tick' + (k % 5 ? ' minor' : '');
+    t.style.left = (k / YEARS * 100) + '%';
+    t.innerHTML = '<span>' + k + '</span>';
+    ticksEl.appendChild(t);
+  }
+
+  // Y-akse og rutenett
+  [0, 20, 40, 60, 80, 100].forEach(function (v) {
+    var s = document.createElement('span');
+    s.style.bottom = v + '%';
+    s.textContent = pct(v);
+    yaxisEl.appendChild(s);
+    if (v > 0) {
+      var g = document.createElement('div');
+      g.className = 'gridline';
+      g.style.bottom = v + '%';
+      gridEl.appendChild(g);
+    }
+  });
+
+  function parsePrice() {
+    var digits = price.value.replace(/\D/g, '').slice(0, 9);
+    return digits ? parseInt(digits, 10) : 0;
+  }
+
+  function update() {
+    var m = parseInt(range.value, 10);
+    var d = deductionFor(m);
+    var e = 100 - d;
+    var year = yearFor(m);
+    var phase = d === 0 ? 0 : (d < 80 ? 1 : 2);
+    var age = ageText(m);
+
+    scrub.style.setProperty('--p', m / MAX_MONTHS);
+    range.setAttribute('aria-valuetext', (m === 0 ? 'Helt ny' : age) + ', '
+      + (phase === 0 ? 'feil dekkes normalt av garantien' : pct(d) + ' aldersfradrag'));
+
+    Array.prototype.forEach.call(barsEl.children, function (b) {
+      b.classList.toggle('is-current', phase !== 0 && +b.dataset.year === year);
+    });
+    warrantyEl.classList.toggle('is-active', phase === 0);
+    Array.prototype.forEach.call(phases, function (p, i) {
+      p.classList.toggle('is-active', i === phase);
+    });
+
+
+    ageReadout.textContent = m === 0 ? '0' + NB + 'år' : age;
+
+    // Egenandelen trekkes fra først, aldersfradraget beregnes av resten
+    var p = parsePrice();
+    var base = Math.max(0, p - EXCESS);
+    var ageCut = Math.round(base * d / 100);
+    var payout = base - ageCut;
+
+    rowExcess.classList.toggle('is-hidden', phase === 0);
+    rowAge.classList.toggle('is-hidden', phase === 0);
+
+    if (phase === 0) {
+      calcTotal.textContent = 'Dekkes normalt av garantien';
+    } else if (!p) {
+      calcAgeLabel.textContent = 'Aldersfradrag, ' + pct(d);
+      calcAge.textContent = '–';
+      calcTotal.textContent = '–';
+    } else {
+      calcAgeLabel.textContent = 'Aldersfradrag, ' + pct(d) + ' av ' + kr(base);
+      calcAge.textContent = ageCut ? minus(ageCut) : kr(0);
+      calcTotal.textContent = kr(payout);
+    }
+
+    // Utregningen skal aldri krympe, så diagrammet under står i ro
+    if (lockedHeight && calcEl.offsetHeight > lockedHeight) {
+      lockedHeight = calcEl.offsetHeight;
+      calcEl.style.minHeight = lockedHeight + 'px';
+    }
+  }
+
+  // Fast høyde: mål utregningen i alle tilstander og bruk den høyeste
+  function lockCalcHeight() {
+    var current = range.value;
+    var max = 0;
+    lockedHeight = 0;
+    calcEl.style.minHeight = '';
+    [30, 75, 170].forEach(function (v) {
+      range.value = v;
+      update();
+      max = Math.max(max, calcEl.offsetHeight);
+    });
+    range.value = current;
+    lockedHeight = max;
+    calcEl.style.minHeight = max + 'px';
+    update();
+  }
+
+  price.addEventListener('input', update);
+  price.addEventListener('blur', function () {
+    var p = parsePrice();
+    price.value = p ? p.toLocaleString('nb-NO') : '';
+  });
+  range.addEventListener('input', update);
+
+  var resizeFrame;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(lockCalcHeight);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockCalcHeight);
+
+  lockCalcHeight();
+})();
+</script>
+</body>
+</html>
